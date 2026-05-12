@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Github</title>
+    <link rel="stylesheet" href="main.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <img class="profile-avatar" src="./image/image-git.jfif" alt="Foto de perfil">
+            <h1 class="profile-name">André Gonçalves</h1>
+            <h2 class="profile-username">@Andrewtz88</h2>
+            <ul class="numbers">
+                <li class="numbers-item">
+                    <h4>Repositórios</h4>
+                    <span id="repos">Carregando...</span>
+                </li>
+                <li class="numbers-item">
+                    <h4>Seguidores</h4>
+                    <span id="followers">Carregando...</span>
+                </li>
+                <li class="numbers-item">
+                    <h4>Seguindo</h4>
+                    <span id="following">Carregando...</span>
+                </li>
+            </ul>
+            <a href="https://github.com/Andrewtz88" target="_blank" class="profile-link" id="link">Ver no Github</a>
+        </div>
+    </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reposElement = document.querySelector('#repos');
+            const followersElement = document.querySelector('#followers');
+            const followingElement = document.querySelector('#following');
+            const linkElement = document.querySelector('#link');
+
+            fetch('https://api.github.com/users/Andrewtz88')
+                .then(res => {
+                    if (!res.ok) {
+                        throw new Error(`Erro HTTP: ${res.status}`);
+                    }
+                    return res.json();
+                })
+                .then(json => {
+                    reposElement.innerHTML = json.public_repos;
+                    followersElement.innerHTML = json.followers;
+                    followingElement.innerHTML = json.following;
+                    linkElement.href = json.html_url;
+                })
+                .catch(error => {
+                    console.error('Erro:', error);
+                    reposElement.innerHTML = 'Erro';
+                    followersElement.innerHTML = 'Erro';
+                    followingElement.innerHTML = 'Erro';
+                });
+        });
+    </script>
+</body>
+</html>
